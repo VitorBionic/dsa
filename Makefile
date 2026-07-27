@@ -11,6 +11,8 @@ ARFLAGS = rcs
 LDFLAGS =
 LDLIBS =
 
+RM = rm -rf
+
 BUILDDIR = build/release
 
 ifeq ($(filter debug test,$(MAKECMDGOALS)),)
@@ -31,24 +33,17 @@ BINDIR = $(BUILDDIR)/bin
 TESTDIR = $(BINDIR)/tests
 OBJTESTDIR = $(OBJDIR)/tests
 
-OBJECTS = \
-	$(OBJDIR)/lists/list.o \
-	$(OBJDIR)/lists/dlist.o \
-	$(OBJDIR)/lists/clist.o \
-	$(OBJDIR)/stacks/stack.o \
-	$(OBJDIR)/queues/queue.o
+SOURCES := $(shell find src -name '*.c')
 
-DEPS = $(OBJECTS:.o=.d)
+OBJECTS := $(patsubst src/%.c,$(OBJDIR)/%.o,$(SOURCES))
 
-TESTS = \
-	$(TESTDIR)/lists/test_list \
-	$(TESTDIR)/lists/test_dlist \
-	$(TESTDIR)/lists/test_clist \
-	$(TESTDIR)/stacks/test_stack \
-	$(TESTDIR)/queues/test_queue
+DEPS := $(OBJECTS:.o=.d)
 
+TESTSOURCES := $(shell find tests -name '*.c')
 
-TESTOBJECTS := $(patsubst $(TESTDIR)/%, $(OBJTESTDIR)/%.o, $(TESTS))
+TESTOBJECTS := $(patsubst tests/%.c,$(OBJTESTDIR)/%.o,$(TESTSOURCES))
+
+TESTS := $(patsubst tests/%.c,$(TESTDIR)/%,$(TESTSOURCES))
 
 TESTDEPS := $(TESTOBJECTS:.o=.d)
 
@@ -95,6 +90,6 @@ $(OBJTESTDIR)/%.o: tests/%.c | $(OBJTESTDIR)
 	$(COMPILE.c) $(OUTPUT_OPTION) $<
 
 clean:
-	rm -rf build
+	$(RM) build
 
 -include $(DEPS) $(TESTDEPS)
