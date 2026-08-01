@@ -1,4 +1,4 @@
-.PHONY: all test debug clean
+.PHONY: all test debug clean install uninstall
 .SECONDARY:
 
 CC = gcc
@@ -14,6 +14,8 @@ LDLIBS =
 RM = rm -rf
 
 BUILDDIR = build/release
+
+PREFIX ?= /usr/local
 
 ifeq ($(filter debug test,$(MAKECMDGOALS)),)
 CFLAGS += -O2
@@ -91,5 +93,23 @@ $(OBJTESTDIR)/%.o: tests/%.c | $(OBJTESTDIR)
 
 clean:
 	$(RM) build
+
+dsa.pc: dsa.pc.in
+	sed 's|@PREFIX@|$(PREFIX)|g' $< > $@
+
+install: all dsa.pc
+	install -d $(PREFIX)/include/dsa
+	install -d $(PREFIX)/lib
+	install -d $(PREFIX)/lib/pkgconfig
+	cp -r include/* $(PREFIX)/include/dsa/
+	install -m 644 $(LIBDIR)/libdsa.a $(PREFIX)/lib/
+	install -m 755 $(LIBDIR)/libdsa.so $(PREFIX)/lib/
+	install -m 644 dsa.pc $(PREFIX)/lib/pkgconfig/
+
+uninstall:
+	rm -rf $(PREFIX)/include/dsa
+	rm -f $(PREFIX)/lib/libdsa.so
+	rm -f $(PREFIX)/lib/libdsa.a
+	rm -f $(PREFIX)/lib/pkgconfig/dsa.pc
 
 -include $(DEPS) $(TESTDEPS)
