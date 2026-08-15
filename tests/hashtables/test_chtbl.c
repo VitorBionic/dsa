@@ -117,12 +117,10 @@ static void test_insert_one_element(void) {
 
     assert(chtbl_size(&htbl) == 1);
 
-    Entry *query = malloc(sizeof(Entry));
-    assert(query != NULL);
+    Entry query; 
+    query.key = "Vitor";
 
-    query->key = duplicate_string("Vitor");
-
-    data = query;
+    data = &query;
 
     assert(chtbl_lookup(&htbl, &data) == 0);
 
@@ -131,8 +129,6 @@ static void test_insert_one_element(void) {
     assert(entry == entry2);
     assert(strcmp(entry2->key, "Vitor") == 0);
     assert(entry2->value == 20);
-
-    destroy_entry(query);
 
     chtbl_destroy(&htbl);
 }
@@ -216,12 +212,10 @@ static void test_lookup_existing_element(void) {
 
     build_default_chtbl(&htbl);
 
-    Entry *query = malloc(sizeof(Entry));
-    assert(query != NULL);
+    Entry query;
+    query.key = "Maria";
 
-    query->key = duplicate_string("Maria");
-
-    data = query;
+    data = &query;
 
     assert(chtbl_lookup(&htbl, &data) == 0);
 
@@ -229,8 +223,6 @@ static void test_lookup_existing_element(void) {
 
     assert(strcmp(entry->key, "Maria") == 0);
     assert(entry->value == 40);
-
-    destroy_entry(query);
 
     chtbl_destroy(&htbl);
 }
@@ -241,18 +233,15 @@ static void test_lookup_nonexistent_element(void) {
 
     build_default_chtbl(&htbl);
 
-    Entry *query = malloc(sizeof(Entry));
-    assert(query != NULL);
+    Entry query;
 
-    query->key = duplicate_string("Pedro");
+    query.key = "Pedro";
 
-    data = query;
+    data = &query;
 
     assert(chtbl_lookup(&htbl, &data) == -1);
 
-    assert(data == query);
-
-    destroy_entry(query);
+    assert(data == &query);
 
     chtbl_destroy(&htbl);
 }
@@ -263,12 +252,11 @@ static void test_remove_one_element(void) {
 
     build_default_chtbl(&htbl);
 
-    Entry *query = malloc(sizeof(Entry));
-    assert(query != NULL);
+    Entry query;
 
-    query->key = duplicate_string("Maria");
+    query.key = "Maria";
 
-    data = query;
+    data = &query;
 
     assert(chtbl_remove(&htbl, &data) == 0);
     assert(chtbl_size(&htbl) == 3);
@@ -277,8 +265,6 @@ static void test_remove_one_element(void) {
 
     assert(strcmp(removed->key, "Maria") == 0);
     assert(removed->value == 40);
-
-    destroy_entry(query);
 
     destroy_entry(removed);
 
@@ -291,14 +277,12 @@ static void test_remove_four_elements(void) {
 
     build_default_chtbl(&htbl);
 
-    Entry *query;
+    Entry query;
     Entry *removed;
 
-    query = malloc(sizeof(Entry));
-    assert(query != NULL);
-    query->key = duplicate_string("Vitor");
+    query.key = "Vitor";
 
-    data = query;
+    data = &query;
 
     assert(chtbl_remove(&htbl, &data) == 0);
     removed = data;
@@ -307,14 +291,11 @@ static void test_remove_four_elements(void) {
     assert(removed->value == 20);
     assert(chtbl_size(&htbl) == 3);
 
-    destroy_entry(query);
     destroy_entry(removed);
 
-    query = malloc(sizeof(Entry));
-    assert(query != NULL);
-    query->key = duplicate_string("Joao");
+    query.key = "Joao";
 
-    data = query;
+    data = &query;
 
     assert(chtbl_remove(&htbl, &data) == 0);
     removed = data;
@@ -323,14 +304,11 @@ static void test_remove_four_elements(void) {
     assert(removed->value == 30);
     assert(chtbl_size(&htbl) == 2);
 
-    destroy_entry(query);
     destroy_entry(removed);
 
-    query = malloc(sizeof(Entry));
-    assert(query != NULL);
-    query->key = duplicate_string("Maria");
+    query.key = "Maria";
 
-    data = query;
+    data = &query;
 
     assert(chtbl_remove(&htbl, &data) == 0);
     removed = data;
@@ -339,14 +317,11 @@ static void test_remove_four_elements(void) {
     assert(removed->value == 40);
     assert(chtbl_size(&htbl) == 1);
 
-    destroy_entry(query);
     destroy_entry(removed);
 
-    query = malloc(sizeof(Entry));
-    assert(query != NULL);
-    query->key = duplicate_string("Carlos");
+    query.key = "Carlos";
 
-    data = query;
+    data = &query;
 
     assert(chtbl_remove(&htbl, &data) == 0);
     removed = data;
@@ -355,7 +330,6 @@ static void test_remove_four_elements(void) {
     assert(removed->value == 50);
     assert(chtbl_size(&htbl) == 0);
 
-    destroy_entry(query);
     destroy_entry(removed);
 
     chtbl_destroy(&htbl);
@@ -367,19 +341,16 @@ static void test_remove_nonexistent_element(void) {
 
     build_default_chtbl(&htbl);
 
-    Entry *query = malloc(sizeof(Entry));
-    assert(query != NULL);
+    Entry query;
 
-    query->key = duplicate_string("Pedro");
+    query.key = "Pedro";
 
-    data = query;
+    data = &query;
 
     assert(chtbl_remove(&htbl, &data) == -1);
     assert(chtbl_size(&htbl) == 4);
 
-    assert(data == query);
-
-    destroy_entry(query);
+    assert(data == &query);
 
     chtbl_destroy(&htbl);
 }
