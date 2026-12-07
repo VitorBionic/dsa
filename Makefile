@@ -92,7 +92,7 @@ $(OBJTESTDIR)/%.o: tests/%.c | $(OBJTESTDIR)
 	$(COMPILE.c) $(OUTPUT_OPTION) $<
 
 clean:
-	$(RM) build
+	$(RM) build dsa.pc
 
 dsa.pc: dsa.pc.in
 	sed 's|@PREFIX@|$(PREFIX)|g' $< > $@

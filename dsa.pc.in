@@ -7,6 +7,6 @@ Name: dsa
 Description: Data Structures and Algorithms Library in C
 Version: 1.0.0
 
-Cflags: -I$(includedir)
-Libs: -L$(libdir) -ldsa
+Cflags: -I${includedir}
+Libs: -L${libdir} -ldsa
 
